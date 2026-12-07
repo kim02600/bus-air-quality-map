@@ -480,6 +480,33 @@
               config
             );
 
+            const config = {
+            version: "v1",
+            config: {
+              visState: {
+                filters: [
+                  {
+                    dataId: ["Outputjulyindoor"], // Matches dataset.data.id
+                    id: "timestamp_filter",
+                    name: ["timestamp"],         // Replace with your exact timestamp column name
+                    type: "timeRange",
+                    value: [],                   // Empty [] defaults to full dataset range; or [startMs, endMs]
+                    enlarged: true,              // Shows the time playback / range slider at the bottom
+                    plotType: "histogram"
+                  }
+                ]
+              }
+            }
+          };
+        
+          store.dispatch(
+            keplerGl.addDataToMap({
+              datasets: datasets,
+              config: config
+            })
+          );
+        }(KeplerGl, store));
+
             // The 500 ms delay is a historical workaround for a race where
             // keplerGl re-initialises and overwrites config applied synchronously.
             // The pre-seeded styleType above removes the basemap flash on first
